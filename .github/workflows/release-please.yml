@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Create release app token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         # Compatibility note: this preserves the prior release-app token behavior.
         # If this becomes explicit, include every permission Release Please needs.
         with:
@@ -74,7 +74,7 @@ jobs:
 
       - name: Create release PR or GitHub release
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ steps.app-token.outputs.token }}
           config-file: .github/release-please-config.json
